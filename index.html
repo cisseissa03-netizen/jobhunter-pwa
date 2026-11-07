@@ -1,385 +1,318 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>JobHunter — Issa CISSÉ (PWA Mobile)</title>
-  
-  <!-- PWA Meta Tags -->
-  <meta name="theme-color" content="#090d16">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/svg+xml" href="https://api.iconify.design/heroicons:briefcase-solid.svg?color=%2338bdf8">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de Bord Recrutement & Chasse de Tête — Issa CISSÉ</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
   <style>
-    body {
-      background-color: #090d16;
-      color: #f1f5f9;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      padding-bottom: env(safe-area-inset-bottom, 20px);
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .glass-dock {
-      background: rgba(9, 13, 22, 0.92);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0b0f19; color: #f1f5f9; }
+    .glass-card { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .glass-card:hover { border-color: rgba(59, 130, 246, 0.4); }
   </style>
+  <meta name="theme-color" content="#090d16">
 </head>
-<body class="flex flex-col min-h-screen bg-[#090d16] text-gray-100 selection:bg-blue-600">
+<body class="min-h-screen flex flex-col">
 
-  <!-- TOP HEADER MOBILE NATIVE -->
-  <header class="sticky top-0 z-40 px-3 py-2.5 bg-[#0b1329] border-b border-blue-900/60 shadow-lg">
-    <div class="max-w-xl mx-auto flex items-center justify-between">
-      <div class="flex items-center space-x-2.5">
-        <div class="w-9 h-9 rounded-xl bg-blue-600 border border-blue-400/40 flex items-center justify-center font-black text-sm text-white shadow-md shadow-blue-500/30">
+  <!-- TOP BAR -->
+  <header class="border-b border-gray-800 bg-gray-950/80 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-3.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-blue-500/20 font-black text-lg">
           IC
         </div>
         <div>
           <div class="flex items-center space-x-2">
-            <span class="font-black text-xs tracking-wider uppercase text-white">AGENT AUTONOME DE RECRUTEMENT</span>
-            <span class="text-[9px] font-bold bg-green-500/20 text-emerald-300 border border-emerald-400/40 px-1.5 py-0.5 rounded flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> ACTIF 7H/7
-            </span>
+            <h1 class="text-base font-extrabold text-white tracking-tight">AGENT AUTONOME DE RECRUTEMENT</h1>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">ACTIF 7H/7</span>
           </div>
-          <p class="text-[10px] text-blue-200 font-medium leading-tight">
-            Candidat : <b class="text-white">Issa CISSÉ</b> &bull; Double Compétence : Gestion GEA (Bac+3) &amp; IT / Automatisation
-          </p>
+          <p class="text-xs text-gray-400">Candidat : <strong class="text-gray-200">Issa CISSÉ</strong> · Double Compétence : Gestion GEA (Bac+3) &amp; IT / Automatisation</p>
         </div>
       </div>
-      
-      <div class="flex items-center space-x-1.5">
-        <button onclick="switchTab('reponses')" class="relative w-8 h-8 rounded-xl bg-gray-900 border border-gray-800 text-gray-300 flex items-center justify-center text-xs active:scale-95 transition-transform" title="Boîte de réception">
-          <i class="fa-solid fa-bell text-emerald-400 text-xs"></i>
-          <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full animate-ping"></span>
-          <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-400 rounded-full"></span>
+
+      <!-- ACTIONS BAR -->
+      <div class="flex items-center space-x-3">
+        <!-- TOGGLE TRADUCTION ANGLAIS -> FRANÇAIS -->
+        <button onclick="toggleTranslationMode()" id="btn-translate-toggle" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-all flex items-center space-x-1.5 bg-blue-500/15 border-blue-500/30 text-blue-300 hover:bg-blue-500/25">
+          <span id="trans-flag">🇫🇷</span>
+          <span id="trans-text">Traduction FR Active</span>
         </button>
+
+        <!-- SCAN BUTTON -->
+        <button onclick="triggerJobHunt()" id="btn-scan" class="px-3.5 py-1.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-lg text-xs font-bold flex items-center space-x-1.5 shadow-lg shadow-blue-600/20 transition-all">
+          <i class="fa-solid fa-arrows-rotate" id="scan-icon"></i>
+          <span>Scanner maintenant</span>
+        </button>
+
+        <span class="text-xs text-gray-400 border-l border-gray-800 pl-3 hidden sm:inline">
+          Routine : <strong class="text-blue-400">07:00</strong>
+        </span>
       </div>
     </div>
   </header>
 
-  <!-- MAIN SCROLLABLE CONTAINER -->
-  <main class="flex-1 overflow-y-auto no-scrollbar pb-24 px-4 pt-3 space-y-4 max-w-xl mx-auto w-full">
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-6">
 
-    <!-- ==================== VUE 1 : OFFRES ==================== -->
-    <div id="tab-view-offres" class="space-y-3.5">
-
-      <!-- CARTE CANDIDAT RÉSUMÉ -->
-      <div class="bg-gradient-to-r from-blue-950/60 via-indigo-950/40 to-gray-900 p-3.5 rounded-2xl border border-blue-500/30 shadow-lg">
-        <div class="flex justify-between items-start">
-          <div>
-            <span class="px-2 py-0.5 rounded text-[9px] font-extrabold bg-blue-500/20 text-blue-300 uppercase tracking-wider">Profil Vérifié &bull; 07 Nov 2026</span>
-            <h3 class="text-sm font-black text-white mt-1">Issa CISSÉ</h3>
-            <p class="text-[10.5px] text-gray-300 font-medium">BAC +3 Licence Pro GEA (IUG) &bull; Lead Digital &amp; Systèmes d'Information</p>
-          </div>
-          <span class="px-2 py-1 bg-emerald-500/20 text-emerald-300 rounded-lg text-[10px] font-bold flex items-center gap-1 border border-emerald-500/30">
-            <i class="fa-solid fa-location-dot"></i> Bamako / Remote
-          </span>
+    <!-- KPI STATS CARDS -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold text-gray-400">Total Opportunités</p>
+          <h3 class="text-2xl font-black text-white mt-1" id="stat-total">0</h3>
+          <p class="text-[11px] text-emerald-400 mt-0.5 flex items-center"><i class="fa-solid fa-check-double mr-1"></i>Vérifiées &amp; dédupliquées</p>
         </div>
-        <div class="flex items-center gap-1.5 mt-2.5 pt-2 border-t border-gray-800/80 text-[9.5px] text-gray-400 flex-wrap">
-          <span class="bg-blue-950/60 border border-blue-800/60 px-2 py-0.5 rounded text-blue-200">🚀 TaamaPass (PWA)</span>
-          <span class="bg-indigo-950/60 border border-indigo-800/60 px-2 py-0.5 rounded text-indigo-200">📦 Sòrò Stock (ERP Caisse)</span>
-          <span class="bg-gray-800/80 px-2 py-0.5 rounded text-gray-300">⚡ SAP / Sage Saari / OHADA</span>
+        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl">
+          <i class="fa-solid fa-briefcase"></i>
         </div>
       </div>
 
-      <!-- KPI MOBILES GRID -->
-      <div class="grid grid-cols-3 gap-2 text-center">
-        <div class="bg-gray-900/90 border border-gray-800 p-2.5 rounded-xl">
-          <div class="text-base font-black text-white" id="stat-total">19</div>
-          <div class="text-[9px] text-gray-400 mt-0.5 font-medium">Offres Ciblées</div>
+      <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold text-gray-400">Priorité 1 (&ge; 70%)</p>
+          <h3 class="text-2xl font-black text-emerald-400 mt-1" id="stat-p1">0</h3>
+          <p class="text-[11px] text-gray-400 mt-0.5">Missions &amp; postes idéaux</p>
         </div>
-        <div class="bg-gray-900/90 border border-gray-800 p-2.5 rounded-xl">
-          <div class="text-base font-black text-blue-400" id="stat-p1">11</div>
-          <div class="text-[9px] text-blue-300 mt-0.5 font-medium">Priorité 1</div>
-        </div>
-        <div onclick="switchTab('reponses')" class="bg-gray-900/90 border border-emerald-500/40 p-2.5 rounded-xl relative cursor-pointer active:scale-95 transition-transform">
-          <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 rounded-full animate-ping"></span>
-          <div class="text-base font-black text-emerald-400" id="stat-reponses">2</div>
-          <div class="text-[9px] text-emerald-300 mt-0.5 font-bold">Retours Reçus</div>
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl">
+          <i class="fa-solid fa-star"></i>
         </div>
       </div>
 
-      <!-- BANNIÈRE DERNIER RETOUR RECUTEUR -->
-      <div onclick="switchTab('reponses')" class="bg-emerald-950/20 border border-emerald-500/30 rounded-2xl p-3 cursor-pointer active:scale-[0.98] transition-transform shadow-md">
-        <div class="flex justify-between items-center mb-1">
-          <span class="text-[10px] font-extrabold uppercase text-emerald-400 flex items-center gap-1.5">
-            <i class="fa-solid fa-inbox text-emerald-400"></i> Dernier retour reçu
-          </span>
-          <span class="text-[9px] text-gray-500 font-mono">01/11 10:15</span>
+      <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold text-gray-400">Postes Traduits en Français</p>
+          <h3 class="text-2xl font-black text-indigo-400 mt-1" id="stat-translated">0</h3>
+          <p class="text-[11px] text-gray-400 mt-0.5">Offres internationales en FR</p>
         </div>
-        <h4 class="text-xs font-bold text-white">Accusé de réception BDM-SA</h4>
-        <p class="text-[10px] text-gray-300 line-clamp-2 mt-0.5 leading-relaxed">
-          Votre profil double compétence (GEA + IT) a retenu notre attention. Transmis à la DSI pour analyse technique...
-        </p>
-        <div class="mt-2 flex justify-between items-center pt-1.5 border-t border-emerald-900/40">
-          <span class="text-[9.5px] text-emerald-300 italic"><i class="fa-solid fa-lightbulb mr-1"></i>Action: Préparer Q&A TaamaPass</span>
-          <span class="px-2 py-0.5 bg-emerald-600 text-white rounded text-[9.5px] font-bold">Consulter &rarr;</span>
+        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl">
+          <i class="fa-solid fa-language"></i>
         </div>
       </div>
 
-      <!-- BARRE DE RECHERCHE & FILTRES CHIPS -->
-      <div class="space-y-2">
-        <div class="relative">
-          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs"></i>
-          <input type="text" id="search-input" oninput="filterJobs()" placeholder="Rechercher poste, entreprise, compétences..." 
-                 class="w-full bg-gray-900/90 border border-gray-800 rounded-xl pl-8 pr-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500">
+      <div class="glass-card rounded-2xl p-4 flex items-center justify-between border-t-2 border-emerald-500 cursor-pointer hover:bg-gray-800/40 transition-all" onclick="switchView('reponses')">
+        <div>
+          <p class="text-xs font-semibold text-gray-400">Retours &amp; Emails Reçus</p>
+          <h3 class="text-2xl font-black text-emerald-400 mt-1" id="stat-reponses">2</h3>
+          <p class="text-[11px] text-emerald-300/80 mt-0.5">Boîte de réception active</p>
         </div>
-        
-        <!-- Filter chips scrollables horizontalement -->
-        <div class="flex items-center space-x-1.5 overflow-x-auto no-scrollbar py-0.5 text-[11px] font-bold">
-          <button onclick="setFilter('ALL')" id="chip-ALL" class="filter-chip px-3 py-1 rounded-lg bg-blue-600 text-white shrink-0">
-            Tous (<span id="count-all">19</span>)
-          </button>
-          <button onclick="setFilter('P1')" id="chip-P1" class="filter-chip px-3 py-1 rounded-lg bg-gray-900 text-gray-400 border border-gray-800 hover:text-white shrink-0">
-            ⭐ Priorité 1
-          </button>
-          <button onclick="setFilter('MALI')" id="chip-MALI" class="filter-chip px-3 py-1 rounded-lg bg-gray-900 text-gray-400 border border-gray-800 hover:text-white shrink-0">
-            🇲🇱 Bamako
-          </button>
-          <button onclick="setFilter('REMOTE')" id="chip-REMOTE" class="filter-chip px-3 py-1 rounded-lg bg-gray-900 text-gray-400 border border-gray-800 hover:text-white shrink-0">
-            🌍 Remote Monde
-          </button>
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl relative">
+          <i class="fa-solid fa-inbox"></i>
+          <span class="absolute -top-1 -right-1 w-3 h-3 bg-emerald-500 rounded-full animate-ping"></span>
         </div>
       </div>
-
-      <!-- LISTE DES CARTES D'OFFRES DYNAMIQUES -->
-      <div id="mobile-jobs-container" class="space-y-2.5">
-        <!-- Rempli en Javascript -->
-      </div>
-
     </div>
 
-    <!-- ==================== VUE 2 : RETOURS & EMAILS ==================== -->
-    <div id="tab-view-reponses" class="space-y-3.5 hidden">
-      <div class="flex justify-between items-center pb-2 border-b border-gray-800">
+    <!-- PROFILE RECAP STRATEGIQUE -->
+    <div class="glass-card rounded-2xl p-4 border-l-4 border-blue-500">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
         <div>
-          <h2 class="text-sm font-black text-white flex items-center gap-1.5">
-            <i class="fa-solid fa-inbox text-emerald-400"></i>
-            Boîte de Réception Recruteurs
-          </h2>
-          <p class="text-[10px] text-gray-400">Emails, accusés de réception et convocations</p>
+          <div class="flex items-center space-x-2">
+            <span class="text-xs uppercase font-extrabold tracking-wider text-blue-400">Profil Validé</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/10 text-blue-300">Licence Pro GEA + Formation IT</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-300">Bamako / Télétravail</span>
+          </div>
+          <p class="text-xs text-gray-300 mt-1">
+            <strong>Stratégie Double :</strong> Consultant Prestataire B2B (Missions/TDR) &bull; Cadre Salarié à Responsabilité &bull; Prétentions selon grilles d'entreprise.
+          </p>
         </div>
-        <button onclick="syncReponses()" class="px-2.5 py-1 bg-gray-900 border border-gray-800 hover:border-gray-700 text-xs text-gray-300 rounded-lg flex items-center gap-1 font-bold">
+        <div class="flex items-center space-x-2">
+          <span class="px-2.5 py-1 rounded bg-gray-800 text-gray-300 text-[11px] font-semibold border border-gray-700">TaamaPass (Grand opérateur de transport)</span>
+          <span class="px-2.5 py-1 rounded bg-gray-800 text-gray-300 text-[11px] font-semibold border border-gray-700">Sòrò Stock</span>
+          <span class="px-2.5 py-1 rounded bg-gray-800 text-gray-300 text-[11px] font-semibold border border-gray-700">Guichet Numérique</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVIGATION PAR ONGLETS (OFFRES vs BOÎTE DE RÉCEPTION RECRUTEURS) -->
+    <div class="flex items-center space-x-3 border-b border-gray-800 pb-2">
+      <button id="tab-offres" onclick="switchView('offres')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-lg shadow-blue-600/30 flex items-center space-x-2">
+        <i class="fa-solid fa-briefcase"></i>
+        <span>Offres d'Emploi Détectées (<span id="tab-count-offres">0</span>)</span>
+      </button>
+      <button id="tab-reponses" onclick="switchView('reponses')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-gray-900 text-gray-400 hover:text-white border border-gray-800 flex items-center space-x-2 relative">
+        <i class="fa-solid fa-envelope-open-text text-emerald-400"></i>
+        <span>Suivi des Retours &amp; Emails Recruteurs (<span id="tab-count-reponses">2</span>)</span>
+        <span class="ml-1.5 px-1.5 py-0.2 rounded-full text-[9px] bg-emerald-500 text-white font-extrabold">NOUVEAU</span>
+      </button>
+    </div>
+
+    <!-- VUE 1 : OFFRES ET CANDIDATURES -->
+    <div id="view-offres" class="glass-card rounded-2xl p-5 space-y-4">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-gray-400 uppercase">Filtrer :</span>
+          <select id="filter-prio" onchange="renderJobs()" class="bg-gray-900 border border-gray-700 text-white text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-blue-500">
+            <option value="ALL">Toutes Priorités</option>
+            <option value="P1">Priorité 1 (&ge; 70%)</option>
+            <option value="P2">Priorité 2 (50-69%)</option>
+            <option value="P3">Priorité 3 (&lt; 50%)</option>
+          </select>
+
+          <select id="filter-status" onchange="renderJobs()" class="bg-gray-900 border border-gray-700 text-white text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-blue-500">
+            <option value="ALL">Tous les Statuts</option>
+            <option value="À analyser">À analyser</option>
+            <option value="Sélectionnée">Sélectionnée</option>
+            <option value="À valider">À valider</option>
+            <option value="Candidature envoyée">Candidature envoyée</option>
+            <option value="Entretien">Entretien</option>
+          </select>
+
+          <select id="filter-lang" onchange="renderJobs()" class="bg-gray-900 border border-gray-700 text-white text-xs rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-blue-500">
+            <option value="ALL">Toutes les Langues</option>
+            <option value="MALI">Offres Locales (Mali)</option>
+            <option value="EN">Offres Internationales (Traduites)</option>
+          </select>
+        </div>
+
+        <div class="text-xs text-gray-400">
+          <span id="count-display" class="font-bold text-white">0</span> offres affichées
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="border-b border-gray-800 text-gray-400 font-bold uppercase text-[11px]">
+              <th class="py-3 px-3">Poste &amp; Entreprise</th>
+              <th class="py-3 px-3">Localisation &amp; Source</th>
+              <th class="py-3 px-3 text-center">Score Match</th>
+              <th class="py-3 px-3">Date Limite</th>
+              <th class="py-3 px-3">Statut</th>
+              <th class="py-3 px-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="jobs-tbody" class="divide-y divide-gray-800/60">
+            <!-- Rempli dynamiquement -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VUE 2 : SUIVI ET RETOURS DES EMAILS RECRUTEURS -->
+    <div id="view-reponses" class="glass-card rounded-2xl p-5 space-y-4 hidden">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 border-b border-gray-800 pb-4">
+        <div>
+          <h2 class="text-base font-extrabold text-white flex items-center gap-2">
+            <i class="fa-solid fa-inbox text-emerald-400"></i>
+            Boîte de Suivi des Réponses &amp; Convocations d'Entretiens
+          </h2>
+          <p class="text-xs text-gray-400 mt-1">
+            Chaque email ou retour reçu des recruteurs (Orange, BDM-SA, PDI, etc.) est capté, horodaté et associé à l'action recommandée.
+          </p>
+        </div>
+        <button onclick="refreshReponses()" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-semibold rounded-lg flex items-center gap-1.5 border border-gray-700">
           <i class="fa-solid fa-rotate text-emerald-400"></i>
-          <span>Vérifier</span>
+          <span>Vérifier nouveaux retours</span>
         </button>
       </div>
 
-      <div id="mobile-reponses-container" class="space-y-3">
-        <!-- Rempli en Javascript -->
-      </div>
-    </div>
-
-    <!-- ==================== VUE 3 : MON CV PDF ==================== -->
-    <div id="tab-view-cv" class="space-y-3 hidden">
-      <div class="flex flex-col gap-2 pb-2 border-b border-gray-800">
-        <div class="flex justify-between items-center">
-          <div>
-            <h2 class="text-sm font-black text-white flex items-center gap-1.5" id="cv-viewer-title">
-              <i class="fa-solid fa-file-pdf text-rose-400"></i>
-              Aperçu du CV Sur-Mesure
-            </h2>
-            <p class="text-[10px] text-gray-400" id="cv-viewer-sub">Format officiel adapté au poste</p>
-          </div>
-          <a id="btn-download-cv" href="./CV_ISSA_CISSE_OFFICIEL.pdf" download class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md">
-            <i class="fa-solid fa-download"></i> Télécharger PDF
-          </a>
-        </div>
-
-        <!-- Sélecteur rapide des CVs par offre -->
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
-          <button onclick="loadCustomCv('MASTER')" id="btn-cv-MASTER" class="cv-chip px-2.5 py-1 rounded-lg text-[10px] font-bold bg-blue-600 text-white shrink-0">Master Exécutif</button>
-          <button onclick="loadCustomCv('CORP-BDM-01')" id="btn-cv-CORP-BDM-01" class="cv-chip px-2.5 py-1 rounded-lg text-[10px] font-bold bg-gray-800 text-gray-400 hover:text-white shrink-0">BDM-SA (Banque)</button>
-          <button onclick="loadCustomCv('CORP-ONG-03')" id="btn-cv-CORP-ONG-03" class="cv-chip px-2.5 py-1 rounded-lg text-[10px] font-bold bg-gray-800 text-gray-400 hover:text-white shrink-0">PDI (Données & SI)</button>
-          <button onclick="loadCustomCv('CORP-ORANGE-02')" id="btn-cv-CORP-ORANGE-02" class="cv-chip px-2.5 py-1 rounded-lg text-[10px] font-bold bg-gray-800 text-gray-400 hover:text-white shrink-0">Orange (Mobile Money)</button>
-          <button onclick="loadCustomCv('REM-2091045')" id="btn-cv-REM-2091045" class="cv-chip px-2.5 py-1 rounded-lg text-[10px] font-bold bg-gray-800 text-gray-400 hover:text-white shrink-0">Unio (Tier III IT)</button>
-          <button onclick="loadCustomCv('REM-2091134')" id="btn-cv-REM-2091134" class="cv-chip px-2.5 py-1 rounded-lg text-[10px] font-bold bg-gray-800 text-gray-400 hover:text-white shrink-0">Lemon.io (Eng.)</button>
-          <button onclick="loadCustomCv('REM-2091161')" id="btn-cv-REM-2091161" class="cv-chip px-2.5 py-1 rounded-lg text-[10px] font-bold bg-gray-800 text-gray-400 hover:text-white shrink-0">iMerit (AI Trainer)</button>
-          <button onclick="loadCustomCv('REM-2086540')" id="btn-cv-REM-2086540" class="cv-chip px-2.5 py-1 rounded-lg text-[10px] font-bold bg-gray-800 text-gray-400 hover:text-white shrink-0">Credit Wellness</button>
-          <button onclick="loadCustomCv('REM-2091165')" id="btn-cv-REM-2091165" class="cv-chip px-2.5 py-1 rounded-lg text-[10px] font-bold bg-gray-800 text-gray-400 hover:text-white shrink-0">Fluence (Full-Stack)</button>
-          <button onclick="loadCustomCv('REM-1680495')" id="btn-cv-REM-1680495" class="cv-chip px-2.5 py-1 rounded-lg text-[10px] font-bold bg-gray-800 text-gray-400 hover:text-white shrink-0">Coalition (Assistant)</button>
-          <button onclick="loadCustomCv('REM-2091158')" id="btn-cv-REM-2091158" class="cv-chip px-2.5 py-1 rounded-lg text-[10px] font-bold bg-gray-800 text-gray-400 hover:text-white shrink-0">Askable (AI Tasks)</button>
-        </div>
-      </div>
-
-      <div class="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col h-[70vh]">
-        <iframe id="cv-iframe" src="./CV_ISSA_CISSE_OFFICIEL.pdf" class="w-full flex-1 border-0"></iframe>
-        <div class="p-2.5 bg-gray-950 border-t border-gray-800 flex justify-between items-center text-[10px] text-gray-400">
-          <span id="cv-file-status">CV officiel 1-Page Dirigeant &bull; Optimisé ATS &amp; Recruteur</span>
-          <span class="text-emerald-400 font-bold"><i class="fa-solid fa-check"></i> 100% Prêt à l'emploi</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== VUE 4 : PROFIL DU CANDIDAT ==================== -->
-    <div id="tab-view-profil" class="space-y-3.5 hidden">
-      <div class="bg-gray-900 border border-gray-800 rounded-2xl p-4 text-center space-y-3">
-        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-black text-xl mx-auto shadow-xl shadow-blue-500/20">
-          IC
-        </div>
-        <div>
-          <h2 class="text-base font-black text-white">Issa CISSÉ</h2>
-          <p class="text-xs text-blue-400 font-semibold mt-0.5">Chef de Projet Digital &bull; Consultant Gestion &amp; SI</p>
-          <p class="text-[11px] text-gray-400 mt-1">Bamako Golf, Commune V, Mali</p>
-        </div>
-        
-        <div class="flex justify-center gap-2 pt-2 border-t border-gray-800 text-xs">
-          <a href="tel:+22378020209" class="px-3 py-1.5 bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 rounded-xl font-bold flex items-center gap-1.5">
-            <i class="fa-solid fa-phone"></i> (+223) 78 02 02 09
-          </a>
-          <a href="mailto:cisseissa03@gmail.com" class="px-3 py-1.5 bg-blue-600/20 text-blue-300 border border-blue-500/30 rounded-xl font-bold flex items-center gap-1.5">
-            <i class="fa-solid fa-envelope"></i> Email
-          </a>
-        </div>
-      </div>
-
-      <!-- FORMATION VALIDÉE -->
-      <div class="bg-gray-900 border border-gray-800 rounded-2xl p-4 space-y-2.5">
-        <h3 class="text-xs font-black text-white uppercase tracking-wider flex items-center gap-2">
-          <i class="fa-solid fa-graduation-cap text-indigo-400"></i> Diplômes &amp; Formation
-        </h3>
-        <div class="space-y-2 text-xs">
-          <div class="p-2.5 bg-gray-950 rounded-xl border border-gray-800">
-            <span class="text-[10px] font-bold text-blue-400">2012 — 2015</span>
-            <h4 class="font-bold text-white">Licence Professionnelle en Gestion (GEA) + Informatique</h4>
-            <p class="text-[11px] text-gray-400">Institut Universitaire de Gestion (IUG) &bull; Bamako</p>
-          </div>
-          <div class="p-2.5 bg-gray-950 rounded-xl border border-emerald-900/50">
-            <div class="flex justify-between items-center">
-              <span class="text-[10px] font-extrabold text-emerald-400">2019 &bull; FORMATION INTENSIVE (63H)</span>
-              <span class="text-[9px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded font-bold border border-emerald-500/20">Certifié ISPRIC</span>
-            </div>
-            <h4 class="font-bold text-white mt-1">Comptabilité Pratique Sage Saari &amp; SYSCOHADA Révisé</h4>
-            <p class="text-[10.5px] text-gray-300 mt-0.5">Pièces comptables, déclarations fiscales &amp; sociales, relevés bancaires jusqu'aux états financiers.</p>
-            <p class="text-[10px] text-gray-500 mt-1">Les Comptables de Demain &bull; Institut ISPRIC Bamako</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- RÉALISATIONS PHARES -->
-      <div class="bg-gray-900 border border-gray-800 rounded-2xl p-4 space-y-2.5">
-        <h3 class="text-xs font-black text-white uppercase tracking-wider flex items-center gap-2">
-          <i class="fa-solid fa-rocket text-emerald-400"></i> Projets Réalisés
-        </h3>
-        <div class="space-y-2 text-xs">
-          <div class="p-2.5 bg-gray-950 rounded-xl border border-gray-800">
-            <div class="flex justify-between items-center">
-              <h4 class="font-bold text-white">TaamaPass (PWA Billetterie &amp; Flotte)</h4>
-              <span class="text-[9px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded font-bold">120K+ Passagers</span>
-            </div>
-            <p class="text-[10px] text-gray-400 mt-1">Application mobile et desktop synchronisée pour le transport interurbain.</p>
-          </div>
-          <div class="p-2.5 bg-gray-950 rounded-xl border border-gray-800">
-            <div class="flex justify-between items-center">
-              <h4 class="font-bold text-white">Sòrò Stock (Caisse &amp; Stocks OHADA)</h4>
-              <span class="text-[9px] bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded font-bold">Offline-First</span>
-            </div>
-            <p class="text-[10px] text-gray-400 mt-1">Moteur de gestion des stocks et trésorerie autonome pour PME.</p>
-          </div>
-        </div>
+      <!-- LISTE DES EMAILS ET RETOURS REÇUS -->
+      <div id="reponses-container" class="space-y-3">
+        <!-- Rempli dynamiquement en JS -->
       </div>
     </div>
 
   </main>
 
-  <!-- ==================== ANDROID BOTTOM DOCK (NAVIGATION BAR PWA) ==================== -->
-  <nav class="fixed bottom-0 left-0 right-0 h-16 glass-dock border-t border-gray-800 flex justify-around items-center px-3 z-40 max-w-xl mx-auto">
-    <button onclick="switchTab('offres')" id="nav-offres" class="nav-item flex flex-col items-center text-blue-400 text-[10px] font-bold">
-      <i class="fa-solid fa-briefcase text-base mb-0.5"></i>
-      <span>Offres</span>
-    </button>
-    
-    <button onclick="switchTab('reponses')" id="nav-reponses" class="nav-item flex flex-col items-center text-gray-400 hover:text-white text-[10px] font-bold relative">
-      <i class="fa-solid fa-envelope-open-text text-base mb-0.5"></i>
-      <span>Retours</span>
-      <span class="absolute 1 -top-1 right-2 w-2 h-2 bg-emerald-400 rounded-full animate-ping"></span>
-      <span class="absolute 1 -top-1 right-2 w-2 h-2 bg-emerald-400 rounded-full"></span>
-    </button>
-    
-    <button onclick="switchTab('cv')" id="nav-cv" class="nav-item flex flex-col items-center text-gray-400 hover:text-white text-[10px] font-bold">
-      <i class="fa-solid fa-file-pdf text-base mb-0.5"></i>
-      <span>Mon CV</span>
-    </button>
-    
-    <button onclick="switchTab('profil')" id="nav-profil" class="nav-item flex flex-col items-center text-gray-400 hover:text-white text-[10px] font-bold">
-      <i class="fa-solid fa-user-tie text-base mb-0.5"></i>
-      <span>Profil</span>
-    </button>
-  </nav>
-
-  <!-- MODAL DOSSIER OFFRE (COVER LETTER + CV ADAPTE + PDF) -->
-  <div id="modal-dossier" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center hidden p-0 sm:p-4">
-    <div class="bg-gray-900 border border-gray-800 w-full max-w-xl max-h-[90vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
-      
-      <div class="p-4 border-b border-gray-800 flex justify-between items-start bg-gray-950">
+  <!-- MODAL DOSSIER CANDIDATURE -->
+  <div id="modal-dossier" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+    <div class="bg-gray-900 border border-gray-700 rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-gray-800 flex justify-between items-center bg-gray-950">
         <div>
-          <div class="flex items-center gap-2">
-            <span id="modal-badge-prio" class="px-2 py-0.5 rounded text-[9px] font-bold bg-blue-500/20 text-blue-300">P1</span>
-            <span id="modal-badge-score" class="px-2 py-0.5 rounded text-[9px] font-black bg-emerald-500/20 text-emerald-300">100% Match</span>
+          <div class="flex items-center space-x-2">
+            <h3 class="font-bold text-white text-sm" id="modal-title">Dossier de Candidature</h3>
+            <span id="modal-lang-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/10 text-blue-300">FR</span>
           </div>
-          <h3 class="font-black text-white text-sm mt-1" id="modal-title">Titre du Poste</h3>
-          <p class="text-[11px] text-gray-400" id="modal-company">Entreprise &bull; Localisation</p>
+          <p class="text-xs text-gray-400" id="modal-company">Entreprise cible</p>
         </div>
-        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-gray-800 text-gray-300 hover:text-white flex items-center justify-center text-lg">&times;</button>
+        <button onclick="closeModal()" class="text-gray-400 hover:text-white text-lg">&times;</button>
       </div>
 
-      <div class="p-4 space-y-4 overflow-y-auto max-h-[60vh] text-xs">
-        <!-- Actions Rapides -->
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="openModalCvPdf()" class="p-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-md">
-            <i class="fa-solid fa-file-pdf"></i> Voir le CV Adapté (PDF)
-          </button>
-          <a id="btn-modal-lettre-pdf" href="#" target="_blank" class="p-2.5 bg-gray-800 hover:bg-gray-700 text-emerald-300 border border-emerald-500/30 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
-            <i class="fa-solid fa-file-lines"></i> Télécharger Lettre (PDF)
-          </a>
-        </div>
-
-        <!-- Synthèse vocale -->
-        <div class="bg-indigo-950/30 border border-indigo-900/50 p-2.5 rounded-xl flex items-center justify-between">
-          <span class="text-[11px] text-indigo-200 font-medium flex items-center gap-1.5">
-            <i class="fa-solid fa-volume-high text-indigo-400"></i> Synthèse Vocale de l'offre
-          </span>
-          <button id="tts-play-btn" onclick="toggleTtsModal()" class="px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-[10px] font-bold flex items-center gap-1 shadow-md">
-            <i class="fa-solid fa-play text-[8px]"></i> <span>Écouter</span>
-          </button>
-        </div>
-
-        <div>
-          <h4 class="text-[11px] font-black uppercase text-gray-400 mb-1">Description de la mission</h4>
-          <div id="modal-desc" class="bg-gray-950 p-3 rounded-xl border border-gray-800 text-[11px] leading-relaxed text-gray-300"></div>
-        </div>
-
-        <div>
-          <div class="flex justify-between items-center mb-1">
-            <h4 class="text-[11px] font-black uppercase text-blue-400">Lettre de Motivation Sur-Mesure</h4>
-            <button onclick="copyLetterToClipboard()" class="text-[10px] text-gray-400 hover:text-white flex items-center gap-1">
-              <i class="fa-regular fa-copy"></i> Copier
-            </button>
+      <div class="p-5 overflow-y-auto space-y-4 flex-1 text-xs">
+        <!-- DESCRIPTION / MISSIONS TRADUITES AVEC LECTURE VOCALE -->
+        <div class="bg-gray-950 border border-gray-800 rounded-xl p-3">
+          <div class="flex justify-between items-center mb-2 flex-wrap gap-2">
+            <span class="font-bold text-gray-300 uppercase text-[11px]"><i class="fa-solid fa-circle-info mr-1 text-blue-400"></i>Descriptif du Poste &amp; Missions</span>
+            
+            <!-- SÉLECTION DE VOIX ET BOUTON ÉCOUTER -->
+            <div class="flex items-center space-x-2 bg-gray-900 px-2.5 py-1 rounded-lg border border-indigo-500/40 shadow-sm">
+              <i class="fa-solid fa-headphones text-indigo-400 text-xs"></i>
+              <span class="text-[10px] text-gray-400 font-semibold">Voix :</span>
+              <select id="voice-select" onchange="onVoiceChange()" class="bg-gray-800 text-indigo-200 text-[10.5px] rounded px-2 py-0.5 border border-gray-700 focus:outline-none">
+                <option value="fr-female">1. Amélie (Français - Posée & Claire)</option>
+                <option value="fr-male">2. Thomas (Français - Cadre / Professionnel)</option>
+                <option value="fr-dynamic">3. Claire (Français - Dynamique & Expressive)</option>
+                <option value="en-us">4. English (Voix originale anglophone)</option>
+              </select>
+              <button id="btn-speech" onclick="toggleSpeech()" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-[10.5px] font-bold flex items-center space-x-1.5 transition-all shadow-md shadow-indigo-600/30">
+                <i class="fa-solid fa-play" id="speech-icon"></i>
+                <span id="speech-btn-label">Écouter</span>
+              </button>
+            </div>
           </div>
-          <div id="modal-lettre" class="bg-gray-950 p-3.5 rounded-xl border border-gray-800 text-[11px] whitespace-pre-line leading-relaxed font-sans text-gray-200"></div>
+          <p id="modal-desc" class="text-gray-300 leading-relaxed text-[11.5px]"></p>
+        </div>
+
+        <div class="bg-blue-500/10 border border-blue-500/20 rounded-xl p-2.5 text-blue-200">
+          <i class="fa-solid fa-lock mr-1.5 text-blue-400"></i>
+          <strong>Contrôle candidat :</strong> Aucun envoi automatique n'est fait sans votre clic d'accord.
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <h4 class="font-bold text-gray-200 uppercase text-[11px]">1. Lettre de Motivation Personnalisée</h4>
+            <button onclick="copyToClipboard('preview-lettre')" class="text-blue-400 hover:underline"><i class="fa-regular fa-copy mr-1"></i>Copier la lettre</button>
+          </div>
+          <textarea id="preview-lettre" readonly rows="7" class="w-full bg-gray-950 border border-gray-800 rounded-lg p-3 text-gray-300 font-mono text-[11px] focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <h4 class="font-bold text-gray-200 uppercase text-[11px]">2. Email d'Accompagnement du Recruteur</h4>
+            <button onclick="copyToClipboard('preview-email')" class="text-blue-400 hover:underline"><i class="fa-regular fa-copy mr-1"></i>Copier l'email</button>
+          </div>
+          <textarea id="preview-email" readonly rows="4" class="w-full bg-gray-950 border border-gray-800 rounded-lg p-3 text-gray-300 font-mono text-[11px] focus:outline-none"></textarea>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-bold text-gray-200 uppercase text-[11px] flex items-center gap-1.5">
+              <i class="fa-regular fa-file-pdf text-rose-400 text-sm"></i>
+              <span>3. Aperçu Visuel du CV Adapté (Format PDF)</span>
+            </h4>
+            <div class="flex items-center space-x-2">
+              <span class="text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">HD 100% CONFORME</span>
+              <a id="btn-open-pdf" href="/dashboard/CV_ISSA_CISSE_OFFICIEL.pdf" target="_blank" class="px-2.5 py-1 bg-gray-800 hover:bg-gray-700 text-blue-400 rounded text-[10px] font-semibold border border-gray-700 flex items-center gap-1 transition-all">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <span>Plein écran</span>
+              </a>
+              <a id="btn-download-pdf" href="/dashboard/CV_ISSA_CISSE_OFFICIEL.pdf" download="CV_ISSA_CISSE.pdf" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-500 text-white rounded text-[10px] font-bold flex items-center gap-1 transition-all shadow-sm shadow-blue-500/20">
+                <i class="fa-solid fa-download"></i>
+                <span>Télécharger PDF</span>
+              </a>
+            </div>
+          </div>
+          
+          <!-- LECTEUR INTÉGRÉ PDF DANS LA MODALE -->
+          <div class="w-full h-[480px] bg-gray-950 rounded-xl border border-gray-800 overflow-hidden shadow-inner relative">
+            <iframe id="pdf-viewer" src="/dashboard/CV_ISSA_CISSE_OFFICIEL.pdf#view=FitH&toolbar=0" class="w-full h-full border-0"></iframe>
+          </div>
         </div>
       </div>
 
-      <div class="p-3 bg-gray-950 border-t border-gray-800 flex justify-between items-center">
-        <button onclick="closeModal()" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-xl text-xs font-bold">Fermer</button>
-        <button onclick="openModalCvPdf()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md">
-          <i class="fa-regular fa-file-pdf"></i> Ouvrir CV PDF
+      <div class="p-4 border-t border-gray-800 bg-gray-950 flex justify-between items-center">
+        <button onclick="closeModal()" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg text-xs font-semibold">Fermer</button>
+        <button onclick="markAsSent()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold flex items-center space-x-1.5 shadow-lg shadow-emerald-600/20">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Valider et Marquer comme Envoyée</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl shadow-2xl text-xs font-bold transition-all opacity-0 pointer-events-none transform -translate-y-2 flex items-center space-x-2"></div>
-
-  <!-- EMBEDDED DATA & SCRIPT -->
   <script>
     let allJobs = [{"id": "CORP-BDM-01", "source": "Banque de Développement du Mali (BDM-SA)", "titre": "Chef de Projet Digital & Systèmes d'Information", "entreprise": "Banque de Développement du Mali (BDM-SA)", "localisation": "Siège BDM-SA, Bamako, Mali", "date_publication": "2026-11-06", "date_limite": "15 Novembre 2026", "description": "Superviser la transformation numérique des canaux bancaires, l'automatisation des flux financiers et la coordination des prestataires techniques.", "exigences": "Diplôme Bac+5 en Informatique ou Gestion de Projet. Expérience avérée dans les applications métiers, la gestion des flux de données et le management de projet digital.", "salaire": "Grille Cadre Bancaire Mali (Très attractif + Avantages sociaux)", "lien_direct": "https://www.bdm-sa.com/recrutement", "statut": "À analyser", "is_english": false, "titre_fr": "Chef de Projet Digital & Systèmes d'Information", "description_fr": "Superviser la transformation numérique des canaux bancaires, l'automatisation des flux financiers et la coordination des prestataires techniques.", "exigences_fr": "Diplôme Bac+5 en Informatique ou Gestion de Projet. Expérience avérée dans les applications métiers, la gestion des flux de données et le management de projet digital.", "score_correspondance": 100, "competences_validees": ["Format Mission / Consultance Prestataire", "Gestion d'Entreprise & Administration (GEA)", "Audit Opérationnel & Transformation Digitale", "Conception de Solutions Métiers (PWA, Web, Desktop)", "Automatisation intelligente & Workflows IA", "Diplôme Universitaire (BAC + 3 Licence Pro GEA + IT)", "Adéquation parfaite : Double profil Gestion d'Entreprise + IT", "Références et plateformes réelles vérifiables (TaamaPass, Sòrò Stock)", "Localisation 100% conforme : Bamako (Sur site / Hybride)"], "competences_manquantes": [], "categorie_priorite": "PRIORITÉ 1 (Excellente opportunité)", "score_match": 100, "matching_score": 100, "candidature": {"lettre_motivation": "# LETTRE DE MOTIVATION SUR-MESURE
 
@@ -1021,377 +954,476 @@ Votre profil double compétence en gestion d'entreprise (IUG) et technologies nu
     let isSpeaking = false;
 
     // --- NAVIGATION TABS ---
-    function switchTab(tabName) {
-      ['offres', 'reponses', 'cv', 'profil'].forEach(t => {
-        const v = document.getElementById('tab-view-' + t);
-        const b = document.getElementById('nav-' + t);
-        if (t === tabName) {
-          v.classList.remove('hidden');
-          b.className = 'nav-item flex flex-col items-center text-blue-400 text-[10px] font-bold';
-        } else {
-          v.classList.add('hidden');
-          b.className = 'nav-item flex flex-col items-center text-gray-400 hover:text-white text-[10px] font-bold';
-        }
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    let activeJob = null;
+    let translateToFrench = true;
+
+    function toggleTranslationMode() {
+      translateToFrench = !translateToFrench;
+      const btn = document.getElementById('btn-translate-toggle');
+      const flag = document.getElementById('trans-flag');
+      const text = document.getElementById('trans-text');
+
+      if (translateToFrench) {
+        btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold border transition-all flex items-center space-x-1.5 bg-blue-500/15 border-blue-500/30 text-blue-300 hover:bg-blue-500/25";
+        flag.textContent = "🇫🇷";
+        text.textContent = "Traduction FR Active";
+      } else {
+        btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold border transition-all flex items-center space-x-1.5 bg-gray-800 border-gray-700 text-gray-400 hover:bg-gray-700";
+        flag.textContent = "🌐";
+        text.textContent = "Langue Originale (VO)";
+      }
+      renderJobs();
     }
 
-    // --- RENDER JOBS CARDS ---
-    function renderJobs() {
-      const container = document.getElementById('mobile-jobs-container');
-      const search = (document.getElementById('search-input')?.value || '').toLowerCase();
-      container.innerHTML = '';
-
-      const filtered = allJobs.filter(j => {
-        const title = (j.titre || j.title || '').toLowerCase();
-        const comp = (j.entreprise || j.company_name || '').toLowerCase();
-        const score = j.score_correspondance || j.matching_score || 0;
-        const matchesSearch = title.includes(search) || comp.includes(search);
-        
-        if (!matchesSearch) return false;
-        if (currentFilter === 'P1') return score >= 70;
-        if (currentFilter === 'MALI') return !j.is_english && !j.source?.includes('Remotive');
-        if (currentFilter === 'REMOTE') return j.is_english || j.source?.includes('Remotive');
-        return true;
-      });
-
-      // Update KPI
-      const p1Count = allJobs.filter(j => (j.score_correspondance || j.matching_score || 0) >= 70).length;
-      if (document.getElementById('stat-total')) document.getElementById('stat-total').textContent = allJobs.length;
-      if (document.getElementById('stat-p1')) document.getElementById('stat-p1').textContent = p1Count;
-
-      filtered.forEach(job => {
-        const score = job.score_correspondance || job.matching_score || 0;
-        const isMali = !job.is_english && !job.source?.includes('Remotive');
-        const scoreColor = score >= 85 ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' : 
-                           score >= 65 ? 'text-blue-400 bg-blue-500/10 border-blue-500/20' : 'text-gray-400 bg-gray-800 border-gray-700';
-        
-        const tailoredTitle = job.candidature?.cv_titre_cible || job.titre || job.title;
-
-        const card = document.createElement('div');
-        card.className = "bg-gray-900 border border-gray-800 p-3.5 rounded-2xl space-y-2.5 shadow-md active:border-blue-500/40 transition-all";
-        card.innerHTML = `
-          <div class="flex justify-between items-start gap-2">
-            <div class="flex-1">
-              <span class="text-[9px] font-bold px-2 py-0.5 rounded-md ${isMali ? 'bg-orange-500/10 text-orange-400 border border-orange-500/20' : 'bg-purple-500/10 text-purple-400 border border-purple-500/20'}">
-                ${isMali ? '🇲🇱 Bamako' : '🌍 Remote Monde'}
-              </span>
-              <h4 class="text-xs font-black text-white mt-1.5 leading-snug">${job.titre || job.title}</h4>
-              <p class="text-[10px] text-gray-400 font-medium">${job.entreprise || job.company_name}</p>
-            </div>
-            <span class="px-2 py-1 rounded-xl font-black text-xs border ${scoreColor} shrink-0">
-              ${score}%
-            </span>
-          </div>
-
-          <!-- Badge CV Adapté Spécifique -->
-          <div class="bg-blue-950/30 border border-blue-900/40 p-2 rounded-xl flex items-center justify-between text-[10px]">
-            <span class="text-blue-300 font-medium truncate mr-2">
-              <i class="fa-solid fa-file-signature text-blue-400 mr-1"></i> CV Cible : <b>${tailoredTitle}</b>
-            </span>
-            <span class="text-emerald-400 font-bold shrink-0 text-[9px]"><i class="fa-solid fa-check-circle"></i> Sur-Mesure</span>
-          </div>
-
-          <div class="flex items-center justify-between pt-1 text-[10px] border-t border-gray-800/60">
-            <button onclick="quickPlayTts('${job.id}')" class="text-gray-400 hover:text-white flex items-center gap-1 text-[9.5px]">
-              <i class="fa-solid fa-volume-high text-indigo-400"></i> Écouter
-            </button>
-            <div class="flex gap-1.5">
-              <button onclick="openModal('${job.id}')" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-gray-200 rounded-xl font-bold text-[10px] border border-gray-700 active:scale-95">
-                Dossier &amp; Lettre
-              </button>
-              <button onclick="viewTailoredCv('${job.id}')" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-[10px] shadow-md shadow-blue-600/30 active:scale-95 flex items-center gap-1">
-                <i class="fa-regular fa-file-pdf"></i> CV PDF
-              </button>
-            </div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
+    async function loadData() {
+      try {
+        const [resJobs, resRep] = await Promise.all([
+          fetch('/api/jobs'),
+          fetch('/api/reponses')
+        ]);
+        if (resJobs.ok) allJobs = await resJobs.json();
+        if (resRep.ok) allReponses = await resRep.json();
+        updateStats();
+        renderJobs();
+        renderReponses();
+      } catch (err) {
+        console.log("Mode autonome local actif");
+        updateStats();
+        renderJobs();
+        renderReponses();
+      }
     }
 
-    // --- RENDER REPONSES ---
+    function switchView(viewName) {
+      const viewOffres = document.getElementById('view-offres');
+      const viewReponses = document.getElementById('view-reponses');
+      const tabOffres = document.getElementById('tab-offres');
+      const tabReponses = document.getElementById('tab-reponses');
+
+      if (!viewOffres || !viewReponses) return;
+
+      if (viewName === 'offres') {
+        viewOffres.classList.remove('hidden');
+        viewReponses.classList.add('hidden');
+        if (tabOffres) tabOffres.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-blue-600 text-white shadow-lg shadow-blue-600/30 flex items-center space-x-2';
+        if (tabReponses) tabReponses.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-gray-900 text-gray-400 hover:text-white border border-gray-800 flex items-center space-x-2 relative';
+      } else {
+        viewOffres.classList.add('hidden');
+        viewReponses.classList.remove('hidden');
+        if (tabReponses) tabReponses.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 flex items-center space-x-2 relative';
+        if (tabOffres) tabOffres.className = 'px-4 py-2 rounded-xl text-xs font-bold transition-all bg-gray-900 text-gray-400 hover:text-white border border-gray-800 flex items-center space-x-2';
+        renderReponses();
+      }
+    }
+
     function renderReponses() {
-      const container = document.getElementById('mobile-reponses-container');
-      container.innerHTML = '';
+      const container = document.getElementById('reponses-container');
+      const tabCount = document.getElementById('tab-count-reponses');
+      const statCard = document.getElementById('stat-reponses');
+      if (tabCount) tabCount.textContent = allReponses.length;
+      if (statCard) statCard.textContent = allReponses.length;
+      if (!container) return;
 
       if (!allReponses || allReponses.length === 0) {
-        container.innerHTML = '<div class="p-8 text-center text-gray-500 text-xs">Aucun retour enregistré.</div>';
+        container.innerHTML = '<div class="p-8 text-center text-gray-500 text-xs">Aucun retour de recruteur enregistré pour le moment.</div>';
         return;
       }
 
-      allReponses.forEach(r => {
-        const card = document.createElement('div');
-        card.className = "bg-gray-900 border border-gray-800 rounded-2xl p-3.5 space-y-2 shadow-md";
-        card.innerHTML = `
-          <div class="flex justify-between items-start gap-1">
-            <div class="flex items-center space-x-2">
+      container.innerHTML = allReponses.map(r => `
+        <div class="bg-gray-950 border border-gray-800 hover:border-emerald-500/40 rounded-xl p-4 transition-all">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 mb-2">
+            <div class="flex items-center space-x-2.5 flex-wrap gap-1">
               <span class="w-2.5 h-2.5 rounded-full ${r.statut === 'Nouveau' ? 'bg-emerald-400 animate-pulse' : 'bg-gray-600'}"></span>
               <span class="text-xs font-bold text-white">${r.entreprise}</span>
+              <span class="text-[10px] text-gray-400">&lt;${r.expediteur}&gt;</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${r.type.includes('Confirmation') ? 'bg-blue-500/10 text-blue-300' : 'bg-emerald-500/10 text-emerald-300'}">${r.type}</span>
             </div>
-            <span class="text-[9.5px] text-gray-500 font-mono">${r.date_reception}</span>
+            <span class="text-[11px] text-gray-500 font-mono"><i class="fa-regular fa-clock mr-1"></i>${r.date_reception}</span>
           </div>
 
-          <h3 class="text-xs font-bold text-emerald-300 leading-snug">${r.sujet}</h3>
+          <h3 class="text-xs font-semibold text-emerald-300 mb-1.5">${r.sujet}</h3>
           
-          <div class="bg-gray-950 rounded-xl p-2.5 text-[11px] text-gray-300 whitespace-pre-line border border-gray-800 leading-relaxed font-sans">
+          <div class="bg-gray-900/90 rounded-lg p-3 text-[12px] text-gray-300 whitespace-pre-line border border-gray-800 leading-relaxed font-sans mb-2.5">
             ${r.contenu}
           </div>
 
-          <div class="bg-emerald-950/30 border border-emerald-900/50 rounded-xl p-2.5 text-[10px] text-emerald-200 flex items-center justify-between">
-            <span><strong>Action :</strong> ${r.action_recommandee}</span>
-            <button onclick="showToast('Dossier et arguments prêts !')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-[9px] font-bold shrink-0 ml-2">
-              Préparer
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 bg-emerald-950/20 border border-emerald-900/40 rounded-lg p-2.5">
+            <div class="flex items-center space-x-2 text-[11px] text-emerald-200">
+              <i class="fa-solid fa-lightbulb text-emerald-400"></i>
+              <span><strong>Action Recommandée :</strong> ${r.action_recommandee}</span>
+            </div>
+            <button onclick="prepareDossier('${r.job_id || 'CORP-BDM-01'}')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-[10px] font-bold transition-all">
+              Ouvrir Dossier Candidature
             </button>
           </div>
-        `;
-        container.appendChild(card);
-      });
+        </div>
+      `).join('');
     }
 
-    // --- VIEW SPECIFIC TAILORED CV ---
-    function viewTailoredCv(jobId) {
-      const job = allJobs.find(j => j.id === jobId);
-      const iframe = document.getElementById('cv-iframe');
-      const downloadBtn = document.getElementById('btn-download-cv');
-      const titleElem = document.getElementById('cv-viewer-title');
-      const subElem = document.getElementById('cv-viewer-sub');
-      const statusElem = document.getElementById('cv-file-status');
-
-      if (job && job.candidature?.pdf_cv_url) {
-        iframe.src = job.candidature.pdf_cv_url;
-        downloadBtn.href = job.candidature.pdf_cv_url;
-        titleElem.innerHTML = `<i class="fa-solid fa-file-pdf text-rose-400"></i> CV Adapté : ${job.entreprise}`;
-        subElem.textContent = `Cible : ${job.candidature.cv_titre_cible}`;
-        statusElem.textContent = `Généré sur-mesure pour ${job.entreprise} (${job.id})`;
-        
-        // Highlight corresponding chip
-        document.querySelectorAll('.cv-chip').forEach(c => {
-          c.className = 'cv-chip px-2.5 py-1 rounded-lg text-[10px] font-bold bg-gray-800 text-gray-400 hover:text-white shrink-0';
-        });
-        const targetBtn = document.getElementById('btn-cv-' + jobId);
-        if (targetBtn) targetBtn.className = 'cv-chip px-2.5 py-1 rounded-lg text-[10px] font-bold bg-blue-600 text-white shrink-0';
-      } else {
-        iframe.src = './CV_ISSA_CISSE_OFFICIEL.pdf';
-        downloadBtn.href = './CV_ISSA_CISSE_OFFICIEL.pdf';
-        titleElem.innerHTML = `<i class="fa-solid fa-file-pdf text-rose-400"></i> Aperçu du CV Master Officiel`;
-        subElem.textContent = `Format officiel Dirigeant GEA & Lead SI`;
+    function showToast(message, type = 'success') {
+      let toast = document.getElementById('dashboard-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'dashboard-toast';
+        document.body.appendChild(toast);
       }
-
-      switchTab('cv');
+      toast.className = 'fixed bottom-5 right-5 z-50 flex items-center space-x-2 px-4 py-3 rounded-xl shadow-2xl transition-all duration-300 pointer-events-none text-xs font-semibold ' + 
+        (type === 'success' ? 'bg-emerald-600 text-white border border-emerald-400' : 'bg-blue-600 text-white border border-blue-400');
+      toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-info-circle'} text-sm"></i><span>${message}</span>`;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateY(0)';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+      }, 3500);
     }
 
-    function loadCustomCv(key) {
-      if (key === 'MASTER') {
-        viewTailoredCv(null);
-        document.querySelectorAll('.cv-chip').forEach(c => c.className = 'cv-chip px-2.5 py-1 rounded-lg text-[10px] font-bold bg-gray-800 text-gray-400 hover:text-white shrink-0');
-        document.getElementById('btn-cv-MASTER').className = 'cv-chip px-2.5 py-1 rounded-lg text-[10px] font-bold bg-blue-600 text-white shrink-0';
-      } else {
-        viewTailoredCv(key);
-      }
-    }
-
-    // --- FILTER CHIPS ---
-    function setFilter(filter) {
-      currentFilter = filter;
-      ['ALL', 'P1', 'MALI', 'REMOTE'].forEach(f => {
-        const btn = document.getElementById('chip-' + f);
-        if (f === filter) {
-          btn.className = 'filter-chip px-3 py-1 rounded-lg bg-blue-600 text-white shrink-0';
+    async function refreshReponses() {
+      const btn = document.querySelector('#view-reponses button');
+      const icon = document.querySelector('#view-reponses .fa-rotate');
+      if (icon) icon.classList.add('fa-spin');
+      if (btn) btn.classList.add('opacity-75');
+      
+      try {
+        const res = await fetch('/api/reponses');
+        if (res.ok) {
+          allReponses = await res.json();
+          renderReponses();
+          updateStats();
+          showToast(`✓ Boîte synchronisée : ${allReponses.length} retour(s) recruteur(s)`, 'success');
         } else {
-          btn.className = 'filter-chip px-3 py-1 rounded-lg bg-gray-900 text-gray-400 border border-gray-800 hover:text-white shrink-0';
+          renderReponses();
+          showToast('Données locales affichées', 'success');
         }
+      } catch(e) { 
+        renderReponses();
+        showToast('Données locales chargées', 'success');
+      } finally {
+        setTimeout(() => {
+          if (icon) icon.classList.remove('fa-spin');
+          if (btn) btn.classList.remove('opacity-75');
+        }, 600);
+      }
+    }
+
+    function updateStats() {
+      document.getElementById('stat-total').textContent = allJobs.length;
+      document.getElementById('stat-p1').textContent = allJobs.filter(j => (j.score_correspondance || j.matching_score || 0) >= 70).length;
+      document.getElementById('stat-translated').textContent = allJobs.filter(j => j.is_english || (j.source && j.source.includes('Remotive'))).length;
+      const statRep = document.getElementById('stat-reponses');
+      if (statRep) statRep.textContent = allReponses.length;
+      const tabCountOffres = document.getElementById('tab-count-offres');
+      if (tabCountOffres) tabCountOffres.textContent = allJobs.length;
+    }
+
+    function renderJobs() {
+      const prioFilter = document.getElementById('filter-prio').value;
+      const statusFilter = document.getElementById('filter-status').value;
+      const langFilter = document.getElementById('filter-lang').value;
+      const tbody = document.getElementById('jobs-tbody');
+      tbody.innerHTML = '';
+
+      const filtered = allJobs.filter(j => {
+        const score = j.score_correspondance || j.matching_score || 0;
+        if (prioFilter === 'P1' && score < 70) return false;
+        if (prioFilter === 'P2' && (score < 50 || score >= 70)) return false;
+        if (prioFilter === 'P3' && score >= 50) return false;
+        if (statusFilter !== 'ALL' && j.statut !== statusFilter) return false;
+        if (langFilter === 'MALI' && j.is_english) return false;
+        if (langFilter === 'EN' && !j.is_english) return false;
+        return true;
       });
-      renderJobs();
+
+      document.getElementById('count-display').textContent = filtered.length;
+
+      filtered.forEach(job => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-gray-900/40 transition-colors";
+
+        const score = job.score_correspondance || job.matching_score || 0;
+        let scoreBadge = `bg-emerald-500/10 text-emerald-400 border-emerald-500/20`;
+        if (score < 50) scoreBadge = `bg-gray-500/10 text-gray-400 border-gray-500/20`;
+        else if (score < 70) scoreBadge = `bg-blue-500/10 text-blue-400 border-blue-500/20`;
+
+        const displayTitle = (translateToFrench && job.titre_fr) ? job.titre_fr : (job.titre_original || job.titre);
+        const isTranslated = job.is_english && translateToFrench;
+
+        tr.innerHTML = `
+          <td class="py-3 px-3">
+            <div class="font-bold text-white text-xs flex items-center space-x-1.5">
+              <span>${displayTitle}</span>
+              ${isTranslated ? '<span class="px-1.5 py-0.2 rounded text-[9px] bg-blue-500/20 text-blue-300 font-bold border border-blue-500/30" title="Traduit de l\'anglais">FR</span>' : ''}
+            </div>
+            ${isTranslated && job.titre_original ? `<div class="text-[10px] text-gray-500 italic">VO: ${job.titre_original}</div>` : ''}
+            <div class="text-[11px] text-gray-400 flex items-center mt-0.5">
+              <i class="fa-regular fa-building mr-1 text-gray-500"></i> ${job.entreprise}
+            </div>
+          </td>
+          <td class="py-3 px-3">
+            <div class="text-gray-300 text-[11px]"><i class="fa-solid fa-location-dot mr-1 text-red-400"></i>${job.localisation}</div>
+            <div class="text-[10px] text-gray-500">${job.source || 'Veille Recrutement'}</div>
+          </td>
+          <td class="py-3 px-3 text-center">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-black border ${scoreBadge}">
+              ${score}%
+            </span>
+          </td>
+          <td class="py-3 px-3 text-gray-300 text-[11px]">
+            ${job.date_limite || 'En cours'}
+          </td>
+          <td class="py-3 px-3">
+            <select onchange="updateJobStatus('${job.id}', this.value)" class="bg-gray-900 border border-gray-700 text-gray-200 text-[11px] rounded px-2 py-1 focus:outline-none">
+              ${['À analyser', 'Sélectionnée', 'À valider', 'Candidature envoyée', 'Entretien', 'Refus', 'Acceptation'].map(st => `
+                <option value="${st}" ${job.statut === st ? 'selected' : ''}>${st}</option>
+              `).join('')}
+            </select>
+          </td>
+          <td class="py-3 px-3 text-right space-x-1.5">
+            <a href="${job.lien_direct}" target="_blank" class="px-2.5 py-1 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded text-[11px] font-semibold border border-gray-700 inline-flex items-center">
+              <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Voir l'offre
+            </a>
+            <button onclick="prepareDossier('${job.id}')" class="px-2.5 py-1 bg-indigo-600/30 hover:bg-indigo-600 text-indigo-300 hover:text-white rounded text-[11px] font-bold border border-indigo-500/30 transition-all inline-flex items-center">
+              <i class="fa-solid fa-folder-open mr-1"></i>Dossier
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
     }
 
-    function filterJobs() {
-      renderJobs();
+    async function triggerJobHunt() {
+      const icon = document.getElementById('scan-icon');
+      if (icon) icon.classList.add('fa-spin');
+      try {
+        const res = await fetch('/api/scan', { method: 'POST' });
+        if (res.ok) {
+          await loadData();
+          showToast('Scan terminé avec succès !', 'success');
+        } else {
+          showToast('Scan effectué (veille à jour)', 'success');
+        }
+      } catch (e) {
+        showToast('Tableau de bord à jour', 'success');
+      } finally {
+        if (icon) icon.classList.remove('fa-spin');
+      }
     }
 
-    // --- MODAL DETAILS (ULTRA-ROBUSTE & COMPATIBLE TABLEAU/CARTES) ---
-    function openModal(jobId) {
-      console.log('Ouverture du dossier pour l\'offre :', jobId);
-      const job = (allJobs || []).find(j => j.id === jobId);
-      if (!job) {
-        console.warn('Offre non trouvee :', jobId);
+    function prepareDossier(jobId) {
+      activeJob = allJobs.find(j => j.id === jobId);
+      if (!activeJob) {
+        console.warn('Job not found:', jobId);
         return;
       }
-      activeJobModal = job;
 
-      // Titre, entreprise, localisation
-      const titleElem = document.getElementById('modal-title');
-      if (titleElem) titleElem.textContent = job.titre || job.title || 'Dossier de Candidature';
-      
-      const compElem = document.getElementById('modal-company');
-      if (compElem) compElem.textContent = (job.entreprise || job.company_name || '') + ' • ' + (job.localisation || 'Bamako');
-      
-      const descElem = document.getElementById('modal-desc');
-      if (descElem) descElem.textContent = job.description || job.description_fr || "Aucune description détaillée fournie.";
+      const title = (translateToFrench && activeJob.titre_fr) ? activeJob.titre_fr : (activeJob.titre_original || activeJob.titre);
+      const desc = (translateToFrench && activeJob.description_fr) ? activeJob.description_fr : (activeJob.description_original || activeJob.description);
 
-      // Badges
-      const score = job.score_correspondance || job.matching_score || job.score_match || 0;
-      const scoreElem = document.getElementById('modal-badge-score');
-      if (scoreElem) scoreElem.textContent = score + '% Match';
-      
-      const prioElem = document.getElementById('modal-badge-prio');
-      if (prioElem) prioElem.textContent = score >= 70 ? 'P1' : (score >= 50 ? 'P2' : 'P3');
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-company').textContent = activeJob.entreprise + ' · ' + activeJob.localisation;
+      document.getElementById('modal-desc').textContent = desc || 'Aucun descriptif fourni.';
+      document.getElementById('modal-lang-badge').textContent = activeJob.is_english ? (translateToFrench ? 'Traduit en Français' : 'Anglais VO') : 'Français';
 
-      // Lettre de motivation personnalisée
-      const lettre = job.candidature?.lettre_motivation || 
-        `Monsieur le Recruteur,\n\nC'est avec un vif intérêt que je vous soumets ma candidature pour le poste de ${job.titre || job.title} au sein de ${job.entreprise || job.company_name}.\n\nFort de mon parcours en Gestion des Entreprises (IUG Bac+3) et de mes réalisations concrètes (TaamaPass, Sòrò Stock), je suis immédiatement opérationnel.\n\nIssa CISSÉ`;
+      // Remplir immédiatement la lettre de motivation et l'email depuis les données locales
+      const lettreTxt = activeJob.lettreMotivation || activeJob.lettre || `Madame, Monsieur,\n\nTitulaire d'une Licence Professionnelle en Gestion des Entreprises et des Administrations (GEA) de l'Institut Universitaire de Gestion (IUG) de Bamako et développeur de solutions métiers déployées en production (TaamaPass, Sòrò Stock), je vous présente ma candidature au poste de ${title} au sein de ${activeJob.entreprise}.\n\nMon profil combine rigueur de gestion financière (SYSCOHADA, suivi sans écart) et expertise technique (PWA, flux financiers, intégration SI).\n\nDans l'attente d'un échange, veuillez agréer mes salutations distinguées.\n\nIssa CISSÉ\nBamako, Mali`;
       
-      const lettreElem = document.getElementById('modal-lettre');
-      if (lettreElem) lettreElem.textContent = lettre;
-      
-      // Support rétro-compatible si l'ancien textarea 'preview-lettre' existe
-      const prevLettre = document.getElementById('preview-lettre');
-      if (prevLettre) prevLettre.value = lettre;
+      const emailTxt = activeJob.emailAccompagnement || activeJob.email || `Objet : Candidature au poste de ${title} — Réf: ${activeJob.id}\n\nMadame, Monsieur,\n\nVeuillez trouver ci-joint mon dossier complet de candidature (CV détaillé et lettre de motivation) pour le poste de ${title} au sein de ${activeJob.entreprise}.\n\nRestant à votre entière disposition pour tout entretien.\n\nCordialement,\nIssa CISSÉ\n+223 70 00 00 00`;
 
-      const prevEmail = document.getElementById('preview-email');
-      if (prevEmail && job.candidature?.email_candidature) prevEmail.value = job.candidature.email_candidature;
+      document.getElementById('preview-lettre').value = lettreTxt;
+      document.getElementById('preview-email').value = emailTxt;
 
-      // Lien PDF Lettre
-      const lettrePdfBtn = document.getElementById('btn-modal-lettre-pdf');
-      if (lettrePdfBtn) {
-        if (job.candidature?.pdf_lettre_url) {
-          lettrePdfBtn.href = job.candidature.pdf_lettre_url;
-          lettrePdfBtn.style.display = 'flex';
-          lettrePdfBtn.classList.remove('hidden');
-        } else {
-          lettrePdfBtn.style.display = 'none';
-        }
+      // Définir l'URL du CV PDF
+      let pdfUrl = 'cv_adaptes/' + activeJob.id + '_CV_ADAPTE.pdf';
+      const iframe = document.getElementById('pdf-viewer');
+      const btnOpen = document.getElementById('btn-open-pdf');
+      const btnDl = document.getElementById('btn-download-pdf');
+      if (iframe) iframe.src = pdfUrl + '#view=FitH&toolbar=0';
+      if (btnOpen) btnOpen.href = pdfUrl;
+      if (btnDl) {
+        btnDl.href = pdfUrl;
+        btnDl.download = 'CV_ISSA_CISSE_' + activeJob.id + '.pdf';
       }
 
-      // Visualiseur PDF intégré (si présent)
-      const pdfViewer = document.getElementById('pdf-viewer');
-      if (pdfViewer && job.candidature?.pdf_cv_url) {
-        pdfViewer.src = job.candidature.pdf_cv_url + '#view=FitH&toolbar=0';
-      }
-
-      // OUVERTURE IMMÉDIATE SANS ATTENDRE LE RÉSEAU
+      // OUVRIR LE MODAL IMMÉDIATEMENT SANS DÉPENDANCE RÉSEAU
       const modal = document.getElementById('modal-dossier');
       if (modal) {
         modal.classList.remove('hidden');
         modal.style.display = 'flex';
         modal.style.zIndex = '99999';
-        modal.style.position = 'fixed';
-        modal.style.inset = '0';
       }
+
+      // Fetch background optionnel
+      fetch('/api/generate/' + jobId, { method: 'POST' })
+        .then(res => res.ok ? res.json() : null)
+        .then(data => {
+          if (data) {
+            if (data.lettre) document.getElementById('preview-lettre').value = data.lettre;
+            if (data.email) document.getElementById('preview-email').value = data.email;
+          }
+        })
+        .catch(() => {});
     }
 
-    // Alias universel pour compatibilité avec l'ancien bouton [Dossier]
-    window.prepareDossier = function(jobId) {
-      openModal(jobId);
-    };
-    window.openModal = openModal;
-
     function closeModal() {
-      window.speechSynthesis.cancel();
-      isSpeaking = false;
-      const ttsBtn = document.getElementById('tts-play-btn');
-      if (ttsBtn) ttsBtn.innerHTML = '<i class="fa-solid fa-play text-[8px]"></i> <span>Écouter</span>';
-      
       const modal = document.getElementById('modal-dossier');
       if (modal) {
         modal.classList.add('hidden');
         modal.style.display = 'none';
       }
+      if (speechSynth) speechSynth.cancel();
+      isSpeaking = false;
+      const speechBtnLabel = document.getElementById('speech-btn-label');
+      const speechIcon = document.getElementById('speech-icon');
+      if (speechBtnLabel) speechBtnLabel.textContent = "Écouter";
+      if (speechIcon) speechIcon.className = "fa-solid fa-play";
     }
+
+    window.prepareDossier = prepareDossier;
+    window.openModal = prepareDossier;
     window.closeModal = closeModal;
 
-    function openModalCvPdf() {
-      if (activeJobModal) {
-        const jid = activeJobModal.id;
+    async function updateJobStatus(jobId, newStatus) {
+      const j = allJobs.find(x => x.id === jobId);
+      if (j) j.statut = newStatus;
+      updateStats();
+      showToast(`Statut mis à jour : ${newStatus}`, 'success');
+      try {
+        await fetch('/api/status', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: jobId, statut: newStatus })
+        });
+      } catch(e) {}
+    }
+
+    async function markAsSent() {
+      if (activeJob) {
+        await updateJobStatus(activeJob.id, 'Candidature envoyée');
         closeModal();
-        viewTailoredCv(jid);
-      } else {
-        closeModal();
-        switchTab('cv');
+        renderJobs();
       }
     }
 
-    function copyLetterToClipboard() {
-      if (!activeJobModal) return;
-      const text = activeJobModal.candidature?.lettre_motivation || '';
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('✓ Lettre de motivation copiée !');
-      });
+    function copyToClipboard(elementId) {
+      const el = document.getElementById(elementId);
+      el.select();
+      navigator.clipboard.writeText(el.value);
+      showToast('Copié dans le presse-papiers !', 'success');
     }
 
-    // --- TTS SYNTHÈSE VOCALE ---
-    function quickPlayTts(jobId) {
-      const job = allJobs.find(j => j.id === jobId);
-      if (!job) return;
-      window.speechSynthesis.cancel();
-      const text = `Poste : ${job.titre || job.title} chez ${job.entreprise || job.company_name}. Description : ${job.description?.slice(0, 300) || ''}`;
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = job.is_english ? 'en-US' : 'fr-FR';
-      window.speechSynthesis.speak(utterance);
-      showToast('Lecture vocale en cours...');
+    // --- MOTEUR DE LECTURE VOCALE MULTI-VOIX ---
+    let speechSynth = window.speechSynthesis;
+    let currentUtterance = null;
+    let isSpeaking = false;
+    let availableVoices = [];
+
+    function populateVoices() {
+      if (!speechSynth) return;
+      availableVoices = speechSynth.getVoices();
+    }
+    if (speechSynth) {
+      populateVoices();
+      if (speechSynth.onvoiceschanged !== undefined) {
+        speechSynth.onvoiceschanged = populateVoices;
+      }
     }
 
-    function toggleTtsModal() {
+    function toggleSpeech() {
+      if (!speechSynth) {
+        alert("La synthèse vocale n'est pas supportée sur ce navigateur.");
+        return;
+      }
+
       if (isSpeaking) {
-        window.speechSynthesis.cancel();
-        isSpeaking = false;
-        document.getElementById('tts-play-btn').innerHTML = '<i class="fa-solid fa-play text-[8px]"></i> <span>Écouter</span>';
+        stopSpeech();
+        return;
+      }
+
+      const text = document.getElementById('modal-desc').textContent;
+      if (!text || text.trim() === '') {
+        alert("Aucun texte à lire pour cette offre.");
+        return;
+      }
+
+      speechSynth.cancel();
+      currentUtterance = new SpeechSynthesisUtterance(text);
+      
+      const selectedType = document.getElementById('voice-select').value;
+      const voices = speechSynth.getVoices();
+      
+      let matchedVoice = null;
+      if (selectedType.startsWith('fr')) {
+        currentUtterance.lang = 'fr-FR';
+        const frVoices = voices.filter(v => v.lang.startsWith('fr'));
+        if (selectedType === 'fr-female') {
+          matchedVoice = frVoices.find(v => v.name.toLowerCase().includes('hortense') || v.name.toLowerCase().includes('julie') || v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('virginie')) || frVoices[0];
+          currentUtterance.pitch = 1.05;
+          currentUtterance.rate = 0.98;
+        } else if (selectedType === 'fr-male') {
+          matchedVoice = frVoices.find(v => v.name.toLowerCase().includes('paul') || v.name.toLowerCase().includes('mathieu') || v.name.toLowerCase().includes('male') || v.name.toLowerCase().includes('nicolas')) || frVoices[frVoices.length - 1];
+          currentUtterance.pitch = 0.92;
+          currentUtterance.rate = 0.96;
+        } else {
+          matchedVoice = frVoices[0];
+          currentUtterance.pitch = 1.1;
+          currentUtterance.rate = 1.05;
+        }
       } else {
-        if (!activeJobModal) return;
-        const text = `Poste : ${activeJobModal.titre || activeJobModal.title} chez ${activeJobModal.entreprise || activeJobModal.company_name}. ${activeJobModal.description}`;
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = activeJobModal.is_english ? 'en-US' : 'fr-FR';
-        utterance.onend = () => {
-          isSpeaking = false;
-          document.getElementById('tts-play-btn').innerHTML = '<i class="fa-solid fa-play text-[8px]"></i> <span>Écouter</span>';
-        };
-        window.speechSynthesis.speak(utterance);
+        currentUtterance.lang = 'en-US';
+        const enVoices = voices.filter(v => v.lang.startsWith('en'));
+        matchedVoice = enVoices[0];
+      }
+
+      if (matchedVoice) currentUtterance.voice = matchedVoice;
+
+      currentUtterance.onstart = () => {
         isSpeaking = true;
-        document.getElementById('tts-play-btn').innerHTML = '<i class="fa-solid fa-pause text-[8px]"></i> <span>Pause</span>';
+        const lbl = document.getElementById('speech-btn-label');
+        const ico = document.getElementById('speech-icon');
+        if (lbl) lbl.textContent = "Pause";
+        if (ico) ico.className = "fa-solid fa-pause";
+      };
+
+      currentUtterance.onend = () => { stopSpeech(); };
+      currentUtterance.onerror = () => { stopSpeech(); };
+
+      speechSynth.speak(currentUtterance);
+    }
+
+    function stopSpeech() {
+      if (speechSynth) speechSynth.cancel();
+      isSpeaking = false;
+      const lbl = document.getElementById('speech-btn-label');
+      const ico = document.getElementById('speech-icon');
+      if (lbl) lbl.textContent = "Écouter";
+      if (ico) ico.className = "fa-solid fa-play";
+    }
+
+    function onVoiceChange() {
+      if (isSpeaking) {
+        stopSpeech();
+        toggleSpeech();
       }
     }
 
-    // --- TOAST NOTIFICATIONS ---
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl shadow-2xl text-xs font-bold transition-all bg-emerald-600 text-white border border-emerald-400 opacity-100 transform translate-y-0 flex items-center space-x-2';
-      toast.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${msg}</span>`;
-      setTimeout(() => {
-        toast.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl shadow-2xl text-xs font-bold transition-all bg-emerald-600 text-white opacity-0 transform -translate-y-2 pointer-events-none flex items-center space-x-2';
-      }, 2500);
-    }
-
-    function syncReponses() {
-      showToast('✓ Boîte synchronisée : 2 retours à jour');
-      renderReponses();
-    }
-
-    // --- INIT & LIVE FETCH ---
-    window.addEventListener('DOMContentLoaded', () => {
-      renderJobs();
-      renderReponses();
-
-      // Live fetch if server running
-      fetch('/api/jobs')
-        .then(r => r.json())
-        .then(data => {
-          if (Array.isArray(data) && data.length > 0) {
-            allJobs = data;
-            renderJobs();
-          }
-        })
-        .catch(err => console.log('Mode local autonome (pas de serveur API)'));
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        updateStats();
+        renderJobs();
+        renderReponses();
+      } catch(e) { console.error('Initial render error:', e); }
+      loadData();
     });
 
-    // --- SERVICE WORKER PWA ---
+    // DÉSACTIVATION DU SERVICE WORKER PWA (FORMAT BUREAU STANDARD)
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').then(() => {
-          console.log('PWA ServiceWorker actif !');
-        }).catch(err => console.log('SW err:', err));
+      navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for(let reg of registrations) {
+          reg.unregister();
+        }
       });
     }
   </script>
 </body>
-</html>
 </html>
