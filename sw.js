@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jobhunter-pwa-v1';
+const CACHE_NAME = 'jobhunter-pwa-v2-20261221';
 const ASSETS = [
   './',
   './index.html',
